@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Важный вопрос</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+    overflow: hidden;
+}
+
+.container{
+    margin-top: 200px;
+}
+
+button{
+    padding: 12px 25px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes{
+    background: green;
+    color: white;
+}
+
+#no{
+    background: red;
+    color: white;
+    position: absolute;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Мама, скинешь деньги? 🥺</h1>
+    <button id="yes">Да</button>
+    <button id="no">Нет</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+document.getElementById("yes").onclick = () => {
+    document.body.innerHTML = `
+        <h1 style="margin-top:200px;">Спасибо, мамочка! ❤️</h1>
+        <h2>Ты лучшая! 😊</h2>
+    `;
+};
+</script>
+
+</body>
+</html>
